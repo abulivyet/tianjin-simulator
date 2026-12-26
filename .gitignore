@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+dist/
+*.log
+*.zip
+.env*
+*.local
+*.pyc
+__pycache__/
+许可.txt
+checks/*.jpg
+checks/*.png
+checks/*.webp
+/海河漫游*

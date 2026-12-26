@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海河漫游 · 7.0 与 8.0 同机位对比</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111d26;color:#ffefd9;font:15px system-ui,"PingFang SC",sans-serif}
+main{max-width:1250px;width:94%;margin:auto;padding:22px 0}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:16px}h1{font:600 24px "Songti SC",serif;letter-spacing:3px;margin:3px 0}
+nav{gap:5px}button,.play{border:0;border-radius:22px;font:inherit;padding:8px 13px;background:#25394b;color:#d6e0e8;cursor:pointer}
+button[aria-pressed=true],.play{background:#eacea0;color:#132635}button:hover{box-shadow:inset 0 0 0 1px #eacea0}
+figure{margin:0 auto;position:relative;border-radius:10px;overflow:hidden;width:100%;aspect-ratio:1.6;user-select:none;background:#25394b}
+img,input{position:absolute;inset:0;width:100%;height:100%;display:block}
+#left{clip-path:inset(0 calc(100% - var(--mid)) 0 0)}
+input{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #f8dda6}#line{position:absolute;top:0;bottom:0;left:var(--mid);width:2px;background:#fff4e4;box-shadow:0 0 8px #0005}
+#line b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff4e4;color:#162732;padding:5px 9px;white-space:nowrap;border-radius:99px;box-shadow:1px 2px 5px #08304477}
+figure span{position:absolute;left:14px;top:14px;font-size:13px;letter-spacing:1px;padding:5px 12px;background:#12212ec9;border-radius:5px}
+#new{left:auto;right:14px;color:#ffdc9f}
+.row{margin:13px 0;color:#bbcbd2}.row strong{font-weight:500;color:#f5dfc1}a{text-decoration:none;color:inherit}
+footer{border-top:1px solid #294052;padding-top:14px;color:#96aabd;font-size:12px}
+@media(max-width:650px){main{padding:12px 0}nav{justify-content:flex-start}button{font-size:13px;padding:6px 10px}.row{font-size:13px}figure span{top:6px;left:6px;font-size:11px}#new{right:6px}}
+@media(min-width:1060px){main{width:min(94vw,calc(160vh - 284px));min-width:880px}}
+</style>
+<main>
+<header><h1>海河漫游　/　两版对照</h1><nav id="tabs"></nav></header>
+<figure style="--mid:50%">
+<img id="right" alt="8.0 机位画面"><img id="left" alt="7.0 同机位画面">
+<span>7.0</span><span id="new">8.0</span>
+<div id="line"><b>‹　›</b></div>
+<input aria-label="拖动分界线，对照两版场景" type="range" min="0" max="100" value="50">
+</figure>
+<div class="row"><strong id="note"></strong><span>左右拖动查看同一机位</span></div>
+<footer><span>开源探物　·　Based on Toronto by Houssam Haidar　·　© OpenStreetMap contributors / OpenFreeMap</span><a class="play" href="海河漫游8.html">进入海河漫游 ↗</a></footer>
+</main>
+<script>
+const data=/*PAIRS*/[],el=s=>document.querySelector(s)
+const f=el('figure'),r=el('input')
+function update(){f.style.setProperty('--mid',r.value+'%')}
+r.oninput=update
+data.forEach(([name,caption,a,b],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name;el('nav').append(btn)
+ btn.onclick=()=>{
+  el('#left').src=a;el('#right').src=b;el('#note').textContent=caption
+  for(const x of el('nav').children)x.setAttribute('aria-pressed',x===btn)
+  r.value=50;update()
+ }
+ if(i===0)btn.click()
+})
+for(const x of el('nav').children)if(!x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed','false')
+</script></html>

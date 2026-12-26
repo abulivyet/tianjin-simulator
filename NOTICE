@@ -1,0 +1,66 @@
+ Toronto, a living, walkable downtown Toronto in your browser
+ Copyright (C) 2026 Houssam Haidar <https://haidar.io>
+
+ Licensed under the Toronto Simulator License, version 1.0 only.
+ SPDX-License-Identifier: LicenseRef-Toronto-Simulator-1.0
+
+ There is no warranty, to the extent permitted by law: see sections 15 to
+ 17. Use for violence, violent games included, is not licensed: see
+ section 2A. Works based on this program show a credit: see section 5A.
+ Third-Party Material is listed with its own licenses in CREDITS.md and
+ docs/credits/.
+
+ Works based on this program keep this notice and add their own copyright
+ line, the date and what they changed.
+
+ Tianjin Haihe adaptation, Copyright (C) 2026 开源探物
+ 2026-12-25. Adapted Player bounds and imports, replaced city, rendering,
+ map and interface. Third-party credits for this adaptation are in README.md.
+
+ Haihe II, Copyright (C) 2026 开源探物, 2026-12-25.
+ Uses original engine, camera/Player, Geo, material registry, tree and street
+ generators with a local Haihe sheet, an independent district simulation,
+ projection, WebGPU passes and UI. The modified file is vendor/shared/sheets.ts.
+
+ Haihe III, Copyright (C) 2026 开源探物, 2026-12-25.
+ Remodelled the wheel, bridge, hotel, temple gate and riverside streets.
+ Added selected views, pedestrian areas, lighting and local controls.
+
+ Haihe IV, Copyright (C) 2026 开源探物, 2026-12-25.
+ Further adapted street and waterfront geometry, weather, lighting,
+ reflections, crowds, WebGPU culling, local map, tour and sound mixer.
+ Five ambient recordings are bundled locally. See Audio.md for credits
+ and README.md for the map, code and reconstruction notes.
+
+ Haihe V, Copyright (C) 2026 开源探物, 2026-12-25.
+ Reworked the Eye, bridge structure, hotel, monastery, waterfront,
+ clock tower, boats, vehicles and walking surfaces. Added landmark
+ camera controls and updated map, lighting and resize handling.
+
+ Haihe VI, Copyright (C) 2026 开源探物, 2026-12-25.
+ Created the Tianjin Station district, Jinwan Plaza, Jiefang Bridge
+ and Century Clock. Adapted the river, map, player, district switch,
+ tours, day and night lighting, wake rendering and ambient sound.
+ Additional map data from OpenFreeMap, OpenMapTiles and OpenStreetMap
+ contributors. See README.md for map licensing and modelling notes.
+
+ Haihe VII, Copyright (C) 2026 开源探物, 2026-12-25.
+ Combined both districts on one continuous map. Added the Italian
+ quarter, six bridges, embankments, river navigation, pedestrian
+ routing, crowds, lights, signs and a new camera tour. Modified
+ visibility tests, shaders, map, sound positioning and controls.
+ Road and river data derived from OpenFreeMap / OpenMapTiles /
+ © OpenStreetMap contributors (ODbL 1.0). See README.md for details.
+
+ Haihe VIII, Copyright (C) 2026 开源探物, 2026-12-25.
+ Recut the urban fabric around mapped streets, rail lines, parks and
+ building footprints. Added Wanghailou Church, the Tianjin World
+ Financial Center, Ancient Culture Street and Tianhou Palace, bus bays,
+ bridge traffic, traffic signals and a passenger camera. Adapted shaders,
+ visibility tests, river tour, navigation and walking. Derived map data
+ in checks/extract8.json.gz and fabric.json is from OpenFreeMap /
+ OpenMapTiles / © OpenStreetMap contributors under ODbL 1.0.
+
+ Haihe VIII.1, Copyright (C) 2026 开源探物, 2026-12-26.
+ Added a public start page, four entry views, a recorded film and fallback,
+ deferred environment audio, adaptive mobile resolution and smaller atlases.

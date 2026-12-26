@@ -1,0 +1,17 @@
+{
+  "name": "tianjin-simulator",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node checks/geometry.cjs && node checks/walk.cjs && node checks/drive.cjs && node checks/voyage.cjs"
+  },
+  "dependencies": {
+    "playcanvas": "2.25.0",
+    "earcut": "3.2.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  },
+  "version": "8.1.0",
+  "license": "SEE LICENSE IN LICENSE"
+}
