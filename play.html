@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><link rel="icon" href="data:,"><title>海河漫游 8.1 · 从天津之眼到天津站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102339;color:white;font:14px "PingFang SC","Microsoft Yahei",system-ui;user-select:none;overflow:hidden;touch-action:none}button{color:inherit;font:inherit;cursor:pointer;border:0;background:none;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 15px;height:38px;transition:background .22s}button:hover{background:#ffffff24}button.active{color:#1b2437;background:#ffe5b1;font-weight:600}button svg,.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#view,.shade{position:fixed;inset:0;width:100%;height:100%}#view{width:100%!important;height:100%!important;cursor:grab}#view:active{cursor:grabbing}.shade{background:linear-gradient(#07132373,transparent 20%,transparent 70%,#06142799);pointer-events:none}
+header,footer,#credit,#pad,#tip{position:fixed}header{left:3%;right:3%;top:max(26px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;pointer-events:none}header>*{pointer-events:auto}.brand{margin-right:auto;display:flex;gap:12px;align-items:center;text-shadow:0 1px 7px #09243d66}.brand svg{width:52px;height:52px;stroke:#ffe4b2;fill:none;stroke-width:1.6}.brand b{font:700 27px Songti SC,serif;letter-spacing:5px;display:block}.brand small{font:10px Georgia;letter-spacing:3px;color:#ffebc8;display:block;margin-top:5px}
+.glass,dialog{background:#0d1e31cf;border:1px solid #fff3;box-shadow:0 4px 20px #08182c29;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.glass{border-radius:30px;padding:4px;display:flex;gap:2px}.round{height:48px;width:48px;align-items:center;justify-content:center}.round svg{width:21px;height:21px}
+footer{bottom:max(37px,calc(env(safe-area-inset-bottom) + 16px));left:3%;right:3%;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}footer>*{pointer-events:auto}#compass{width:128px;height:128px;border-radius:50%;border:2px solid #f9e5c3aa;box-shadow:0 4px 30px #031a3099;background:#111e33}#places{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:5px}#places button{padding:0 18px;height:43px}#tools{display:flex;gap:9px;margin-left:auto}#credit{bottom:6px;left:0;text-align:center;font:10px Arial;width:100%;color:#fff9}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}#tip{bottom:110px;text-align:center;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:1px;padding:7px 15px;border-radius:20px;background:#0a1b30a6;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+#pad{display:none}dialog{max-height:90dvh;touch-action:pan-y;overflow-y:auto;background:#11233bef;color:#fff;border-radius:23px;max-width:min(420px,91vw);padding:24px 28px;line-height:1.85}dialog h2{letter-spacing:3px;margin:0;color:#ffe6b4}dialog p{margin:10px 0}dialog small{color:#ced8e2}dialog button{margin:12px 0 0;display:block;width:100%}dialog::backdrop{background:#0c162447}dialog a{text-decoration:underline}#rise{position:fixed;right:3%;top:42%;display:flex;flex-direction:column;gap:6px}#rise button{font-size:22px;width:40px;height:40px}#rise[hidden],#tip:empty,[hidden]{display:none!important}
+@media(max-width:960px){#places button{padding:0 12px}#compass{width:90px;height:90px}#tools{gap:4px}.round{width:42px;height:42px}}
+@media(max-width:800px),(pointer:coarse){#compass{align-self:flex-start;position:absolute;bottom:64px;width:82px;height:82px}#tools{position:absolute;bottom:68px;right:0}#tip{bottom:179px;font-size:12px}header{gap:6px;top:max(env(safe-area-inset-top),14px)}.brand{gap:6px}.brand b{font-size:19px;letter-spacing:3px}.brand small{letter-spacing:1.7px;font-size:8px}.brand svg{width:36px;height:36px}#times span{display:none}#times button{padding:0;width:32px;height:32px}#credit{font-size:8px;bottom:5px}footer{bottom:max(25px,env(safe-area-inset-bottom))}#places{padding:3px}#places button{font-size:12px;height:39px;gap:4px;padding:0 9px}#places svg{width:15px}#rise{top:auto;bottom:calc(168px + env(safe-area-inset-bottom))}#pad{display:block;bottom:calc(90px + env(safe-area-inset-bottom));left:4%;width:96px;height:96px;border-radius:100%;border:1px solid #fff6;background:#0b223b66;touch-action:none}#pad i{position:absolute;left:26px;top:26px;border-radius:50%;background:#fff9;width:42px;height:42px}#compass{bottom:auto;top:calc(78px + env(safe-area-inset-top));left:3%;position:fixed;width:68px;height:68px}}
+@media(max-width:410px){#places button{font-size:12px;padding:0 8px}#places svg{display:none}.brand svg{display:none}}@media(max-height:530px){#compass,#tip{display:none}header{top:8px}#pad{bottom:20px;left:15px;width:76px;height:76px}#pad i{top:16px;left:16px}footer{bottom:20px}#tools{bottom:45px}#rise{top:24%;bottom:auto}}
+
+#load{position:fixed;inset:0;background:#13233b;display:grid;place-content:center;text-align:center;font-size:16px;letter-spacing:3px}
+#load strong{font:32px 'Songti SC',serif;color:#f9dcaa;margin-bottom:16px}
+#where{position:fixed;left:3%;top:98px;display:flex;align-items:center;gap:7px;font-size:12px;color:#fff5d8;text-shadow:0 1px 6px #13253e;padding:6px 11px;background:#101e3080;border-radius:16px;pointer-events:none}
+#where i{display:inline-block;width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px #ffcd74;background:#ffd678}
+#places button{padding:0 14px}
+#places button.active{color:#1e2831;background:#ffe7b9}
+@media(max-width:1120px){#places button{padding:0 9px;font-size:13px}#places svg{display:none}}
+@media(max-width:800px),(pointer:coarse){#where{display:none}#places button{padding:0 6px;font-size:12px}#places{gap:0}#places svg{display:none}}
+@media(max-width:365px){#places button{padding:0 4px;font-size:11px}}
+#orbit.active{color:#1b2437;background:#ffe5b1}
+@media(max-width:410px){.brand small{letter-spacing:1px}}
+#places button{padding:0 12px}
+@media(max-width:1180px){#places button{padding:0 8px}#places svg{display:none}}
+@media(max-width:850px),(pointer:coarse){#places button{font-size:12px;padding:0 6px}#places svg{display:none}}
+@media(max-width:365px){#places button{padding:0 4px;font-size:11px}}
+@media(max-width:1050px) and (min-width:801px){#places button{padding:0 6px;font-size:12px}#compass{width:86px;height:86px}#tools{gap:3px}#tools .round{width:39px;height:39px}}
+
+#tools button.active,header button.active{color:#14263a;background:#ffe5b1}
+
+#compass{cursor:pointer}
+#places{bottom:0}button:focus:not(:focus-visible){outline:none}
+#tip{bottom:104px}
+#finder,#tour{height:47px;padding:0 16px;gap:7px}
+#chart{padding:16px;width:min(570px,94vw,84vh);max-width:none;line-height:1.5;background:#101f31}
+#chart .title{display:flex;align-items:center;justify-content:space-between;margin:0 3px 13px;letter-spacing:2px}
+#chart b{font:600 19px 'Songti SC',serif}
+#chart small{font-size:11px;letter-spacing:1px;margin:10px 3px 0;display:block}
+#plate{width:100%;position:relative;overflow:hidden;border-radius:12px}
+#plate canvas{display:block;width:100%;height:auto}
+#plate button{position:absolute;transform:translate(-50%,-50%);width:auto;margin:0;height:auto;padding:5px 8px;border-radius:6px;background:#0d1e31ed;color:#ffe1ac;box-shadow:0 2px 6px #0004;border:1px solid #ffffff29;font-size:clamp(10px,min(2.7vw,2vh),13px)}
+#plate button:hover{background:#ffe1ac;color:#102239}
+#marker{position:absolute;color:#fff;pointer-events:none;filter:drop-shadow(0 1px 3px #041626);font:18px system-ui}
+#closechart{width:34px;height:34px;margin:0;padding:0;font:24px Arial;line-height:1;background:#ffffff18}
+#chart::backdrop{background:#09172473;backdrop-filter:blur(5px)}
+body.clean :is(header,footer,#pad,#tip,#rise,#where,.shade){display:none!important}
+body.clean #view{cursor:none}
+#where{letter-spacing:1px}
+@media(min-width:1000px){header{gap:9px}#tools{gap:7px}}
+@media(max-width:1140px){#finder span{display:none}#finder{width:42px;padding:0;height:42px}}
+@media(max-width:940px){#tour span{display:none}#tour,.round,#finder{width:37px;height:37px;padding:0}#times button{padding:0 7px}}
+@media(max-width:850px),(pointer:coarse){
+ #tools{bottom:58px}#pad{bottom:calc(88px + env(safe-area-inset-bottom))}#rise{bottom:179px}#tip{bottom:206px;max-width:88vw;white-space:normal;width:max-content}
+ #compass{display:none}
+ #weather{position:fixed;right:3%;top:calc(66px + env(safe-area-inset-top));display:flex;gap:5px}
+ #tour,.round,#finder{width:38px;height:38px;padding:0}
+ #tour span,#finder span{display:none}
+ #places{padding:3px}
+}
+@media(min-width:851px) and (pointer:fine){#weather{display:contents}}
+@media(max-height:530px){#where{display:none}#pad{bottom:76px}#rise{bottom:auto}#weather{top:54px}#chart{width:80vh;padding:8px}#chart .title{margin-bottom:5px}#chart small{display:none}}
+#detail{height:47px;padding:0 15px}#shots{position:fixed;left:50%;transform:translateX(-50%);top:95px;align-items:center;gap:4px;background:#0b1e30cf}
+#shots[hidden],body.clean #shots{display:none}#shots button{font:24px Georgia;height:30px;width:30px;padding:0;color:#ffe4b2}
+#shot{font-size:13px;letter-spacing:1px;text-align:center;padding:0 3px;white-space:nowrap;color:#fff3d8}
+@media(max-width:1060px),(pointer:coarse){#detail{padding:0;width:38px;height:38px}#detail span{display:none}}
+@media(max-width:850px),(pointer:coarse){#shots{left:3%;top:calc(66px + env(safe-area-inset-top));transform:none;gap:0;padding:3px}#shot{font-size:12px;letter-spacing:0}#shots button{width:22px}}
+@media(max-width:370px){#shots{top:110px}}@media(max-height:530px){#shots{top:54px}}
+@media(min-width:851px) and (pointer:fine){#shots{top:101px;left:3%;transform:translateY(-11%)}#shots:not([hidden])+#where{display:none}}
+@media(max-width:389px),(max-height:370px){#plate button{padding:4px 4px;line-height:1.3}}
+#region{color:#ffe4b5;padding:0 15px;height:44px;font-size:14px;white-space:nowrap}
+@media(max-width:1130px),(pointer:coarse){#region{position:absolute;left:0;top:115px;height:34px;font-size:12px}}
+@media(max-width:850px),(pointer:coarse){#region{top:53px;height:34px;padding:0 10px}body:has(#shots:not([hidden])) #region{display:none}}
+@media(max-height:530px){#region{top:54px}}
+#sailing{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);padding:5px 11px;align-items:center;gap:9px;width:min(558px,60vw);color:#ffebc8;font-size:13px;white-space:nowrap}
+#sailing[hidden],body.clean #sailing{display:none}
+#sailing button{font-size:12px;height:29px;padding:0 8px;background:#fff1}
+#progress{font-variant-numeric:tabular-nums}#seek{flex:1;min-width:38px;accent-color:#ffdf9d;cursor:pointer}
+@media(max-width:850px),(pointer:coarse){#sailing{bottom:calc(139px + env(safe-area-inset-bottom));width:94%;font-size:11px;gap:6px}body:has(#sailing:not([hidden])) #pad{display:none}#sailing button{padding:0 7px}#progress{display:none}}
+@media(max-height:530px){#sailing{bottom:79px;width:58%}#tools{bottom:0}body:has(#sailing:not([hidden])) #tools{bottom:98px}}
+@media(max-width:470px),(max-height:530px){#plate button{padding:3px 4px;font-size:10px;line-height:1.22}#chart{padding:10px}}
+@media(max-height:400px){#chart{padding:6px;width:83vh}#chart .title{height:24px}#closechart{height:23px;width:23px}#chart b{font-size:15px}}
+#sailing #target{font-size:inherit;color:#ffe5ae;background:none;padding:0 1px}
+#places #more{font:600 13px system-ui;color:#ffe4b5;background:#fff1;gap:6px;letter-spacing:1px}
+body:has(#shots:not([hidden])) #where{display:none}
+@media(max-width:1240px){#places button{padding:0 7px}#places svg{display:none}}
+@media(max-width:850px),(pointer:coarse){#places button,#places #more{padding:0 6px;font-size:12px;gap:2px;letter-spacing:0}}
+@media(max-width:380px){#places button,#places #more{padding:0 4px;font-size:11px}}
+@media(max-width:460px),(max-height:530px){#plate button{font-size:10px;padding:4px 4px;line-height:1.14}}
+
+#load{background:linear-gradient(#09172a88,#09172aef),url(media/eye.webp) 71% center/cover;z-index:9}
+#load progress{margin:20px auto;width:175px;height:5px;accent-color:#fed39f}
+#load a{color:#fff;font-size:14px;padding:12px;letter-spacing:1px}
+header .brand{color:inherit;text-decoration:none}
+</style></head><body>
+<canvas id="view"></canvas><div class="shade"></div>
+<header><a href="index.html" class="brand" aria-label="返回首页"><svg viewBox="0 0 54 54"><path d="M9 37a21 21 0 1 1 36 0M13 35a17 17 0 1 1 28 0M18 40l9-15 9 15M27 4v21L10 14m17 11 17-11M6 25h42M2 39q6 4 12 0t12 0 12 0 13 0M7 45q6 4 12 0t12 0 12 0M18 51h18"/><circle cx="27" cy="25" r="2"/></svg><div><b>海河漫游</b><small>TIANJIN · HAIHE 8.1</small></div></a><button id="region" class="glass"></button><div id="weather"><button class="glass" id="detail" title="切换地标特写 G" aria-label="地标特写" aria-pressed="false"></button><button class="glass" id="tour" title="从白昼到夜色 · 自动漫游 T" aria-label="自动漫游" aria-pressed="false"></button><button class="glass round" id="sound" aria-label="环境声" title="环境声 V" aria-pressed="false"></button><button class="glass round" id="rain" aria-label="阵雨" title="阵雨 R" aria-pressed="false"></button></div><div class="glass" id="times"></div><button id="save" class="glass round" aria-label="保存明信片" title="保存明信片"></button></header>
+<footer><canvas id="compass" width="280" height="280"></canvas><div id="places" class="glass"></div><div id="tools"><button class="glass" id="finder" title="海河地图 M" aria-label="海河地图"></button><button id="orbit" class="glass round" aria-label="环绕航拍" title="环绕航拍 7"></button><button class="glass round" id="fly" title="步行或飞行 F" aria-label="步行或飞行"></button><button class="glass round" id="help" title="操作说明" aria-label="操作说明"></button></div></footer>
+<div id="pad"><i></i></div><div id="rise" class="glass" hidden><button data-key="KeyE" aria-label="升高">↑</button><button data-key="KeyQ" aria-label="降低">↓</button></div>
+<div id="shots" class="glass" hidden><button id="prev" aria-label="上一个机位">‹</button><span id="shot"></span><button id="next" aria-label="下一个机位">›</button></div>
+<div id="sailing" class="glass" hidden><button id="pause">暂停</button><button id="target" title="前往沿途地标"></button><input type="range" min="0" max="10000" id="seek" aria-label="海河行程"><span id="progress"></span><button id="pace">1×</button></div>
+<div id="where"><i></i><span id="district">永乐桥 · 天津之眼</span></div><div id="tip"></div>
+<div id="credit"><a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> · <a href="https://github.com/hhaidar/toronto-simulator" target="_blank">Based on Toronto by Houssam Haidar</a></div>
+<dialog id="chart" aria-label="海河取景地图"><div class="title"><b>海河取景地图</b><button id="closechart" aria-label="关闭地图">×</button></div><div id="plate"><canvas id="plan" width="800" height="800"></canvas><i id="marker">▲</i></div><small>点击地名切换视角　·　白色箭头为当前机位</small></dialog>
+<dialog id="info"><h2>海河漫游 8.1</h2><a href="index.html">← 返回首页与实录</a><p>从「津门故里」牌楼沿街走到天后宫。点「坐巴士」跟着观光车看张自忠路，按 F 回到车站。底栏点「桥区」可换到意风区和各桥。G 从附近的地标开始看特写，Shift + G 看上一处。再点特写回到原机位。T 自动漫游，R 下雨，V 环境声，M 地图，H 隐藏或恢复界面。拖动画面环顾。用 WASD、方向键或左侧摇杆移动，按住 Shift 加速。F 切换步行和飞行，E 升高，Q 降低。按 1–6 切换取景点，7 环绕航拍。8 回到北安桥全景，9 看津湾，0 看世纪钟，减号上解放桥，等号乘摩天轮。</p><p>游船从天津之眼上游出发，经过八座桥，抵达天津站。可拖进度条选河段，也能暂停、调速和转头看两岸。点击进度条旁的地名，可上岸游览，点「续航程」回到离船处。移动即可离开。点击相机保存无界面的照片。</p><small>开源探物 · 海河漫游 8.1 · WebGPU<br>河岸和道路依照公开地图简化，部分建筑使用地图轮廓，缺失的楼栋与高度按街区估算，车流、信号与船班均为模拟。观景轮和游船采用加速时间。<br><a href="https://github.com/hhaidar/toronto-simulator" target="_blank">Based on Toronto by Houssam Haidar</a><br><a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors · ODbL</a><br>© 2026 Houssam Haidar · 改编于 2026-12-25<br>本作不提供担保。<a download="LICENSE.txt" href="license.txt">使用许可</a> · <a id="source" download="海河漫游8.1-源码.zip" href="source.zip">下载完整源码</a></small><button class="active" id="back">返回漫游</button></dialog>
+<div id="load"><strong>海河漫游 8.1</strong>正在搭建海河两岸街景
+<progress aria-label="正在加载"></progress><a href="index.html">返回首页 · 看实录</a></div>
+<script>
+function failTour(){location.replace('index.html?fallback=1'+location.hash)}
+if(location.pathname.endsWith('play.html')){
+  window.watchdog=setTimeout(failTour,45000)
+  window.addEventListener('error',()=>{if(!document.body.dataset.ready)failTour()})
+  if(!navigator.gpu)failTour()
+}
+</script><script src="app.js" onerror="failTour()"></script><!--LICENSE--></body></html>

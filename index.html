@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d32">
+<title>海河漫游 · 从天津之眼到天津站</title>
+<meta name="description" content="沿海河穿过八座桥，在浏览器里逛天津。搭游船、走进古文化街，或从双层巴士看街景。">
+<meta property="og:title" content="海河漫游 · 从天津之眼到天津站">
+<meta property="og:image" content="https://abulivyet.github.io/tianjin-simulator/media/eye.webp">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff7e7;background:#09172a;font:15px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--gold:#ffda99;--pad:clamp(28px,6.3vw,140px)}
+main{isolation:isolate;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(32px,env(safe-area-inset-top)) var(--pad) max(23px,env(safe-area-inset-bottom))}
+#scene,.wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:69% 41%;transition:opacity .3s}
+.wash{z-index:-1;background:linear-gradient(0deg,#071424f2,transparent 28%,transparent 81%,#06102388),linear-gradient(90deg,#05152bf5,#06152ba3 32%,#08182b00 64%)}
+header,nav,.row,.actions,.mark,.links,button,a{display:flex;align-items:center}
+header,nav,.row{justify-content:space-between}
+button,a{color:inherit;gap:9px;cursor:pointer;font:inherit;text-decoration:none;background:none;border:0;padding:0;justify-content:center}
+button:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #ffc;font-weight:600;outline-offset:4px}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mark{font-size:18px;letter-spacing:3px;font-weight:650;gap:12px}
+.mark svg{width:43px;height:43px;color:var(--gold);stroke-width:1.9}
+.links{font-size:14px;gap:30px}
+article{margin:auto 0;padding:72px 0 70px}
+.eyebrow{letter-spacing:.26em;color:var(--gold);font:600 13px/1.3 system-ui;display:flex;align-items:center;gap:16px}
+.eyebrow:before{content:"";height:1px;width:40px;background:currentColor}
+h1{font:700 clamp(68px,7.7vw,143px)/1.22 "Songti SC","STSong",serif;letter-spacing:.07em;margin:18px 0 8px;text-shadow:0 5px 35px #08121e33}
+p{font-size:clamp(16px,1.36vw,24px);letter-spacing:.12em;margin:0 0 38px;color:#fffbf0}
+.actions{gap:32px}
+#go,#film.featured{background:var(--gold);color:#172137;min-height:54px;font-weight:680;font-size:17px;letter-spacing:.09em;padding:0 26px;gap:24px;border-radius:60px;box-shadow:0 6px 24px #101d3240}
+#go:hover{background:#ffe9bb}
+#film{letter-spacing:.045em;font-weight:500;min-height:48px}
+#film svg{width:34px;height:34px;stroke-width:1.1}
+#note{color:#f6f1e8c9;font-size:13px;line-height:1.65;margin-top:18px;max-width:455px}
+nav{gap:6px;max-width:880px;width:100%;position:relative;margin-bottom:32px}
+nav:before{content:"";position:absolute;left:18px;right:18px;top:18px;height:1px;background:#fff6}
+nav button{display:grid;grid-template-rows:36px auto;gap:9px;justify-items:center;position:relative;min-width:48px;letter-spacing:.08em;text-shadow:0 1px 6px #000}
+nav button span{display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff90;width:29px;height:29px;font:12px Georgia;background:#142337}
+nav button[aria-pressed=true]{color:var(--gold)}
+nav button[aria-pressed=true] span{color:#1b2638;background:var(--gold);font-weight:bold;outline:1px solid var(--gold);outline-offset:3px;text-shadow:none;border:0}
+.row{border-top:1px solid #fff3;padding-top:17px;gap:9px;flex-wrap:wrap;color:#d1d8df;font-size:12px}
+.row a{display:inline-block}
+.row div{display:flex;gap:14px}
+dialog{padding:0;border:0;color:white;background:#0d1927;border-radius:17px;width:min(960px,94vw);max-width:98vw;max-height:95dvh}
+dialog::backdrop{background:#020919d9}
+video{width:100%;display:block;max-height:76dvh}
+dialog .row{padding:12px 18px;font-size:14px}
+dialog a{padding:8px}
+#dismiss{font-size:26px;width:36px;height:36px}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){
+main{--pad:6vw;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(15px,env(safe-area-inset-bottom))}
+#scene{height:58svh;object-position:var(--focus,85%) 43%}
+.wash{background:linear-gradient(180deg,#07122596,transparent 17%,transparent 25%,#09172acd 43svh,#09172a 58svh)}
+article{margin-top:max(31svh,150px);margin-bottom:auto;padding:20px 0 28px}
+h1{font-size:min(15vw,100px);margin:11px 0 9px}
+p{font-size:clamp(14px,4vw,22px);margin-bottom:23px}
+.links{font-size:13px;gap:20px}.mark{font-size:16px;gap:7px}.mark svg{width:34px;height:34px}
+#go{min-height:46px;font-size:15px;padding:0 18px;gap:12px}
+.actions{gap:22px}#film{font-size:14px}#film svg{width:29px;height:29px}
+.eyebrow{font-size:11px}.eyebrow:before{width:25px}
+#note{font-size:12px;margin-top:9px}nav{font-size:13px;margin-bottom:22px}
+.row{font-size:11px;padding-top:13px;gap:6px}.row div{gap:4px 10px;flex-wrap:wrap}.row div a{white-space:nowrap}
+}
+@media(max-width:365px){.actions{gap:14px}#go{gap:7px;padding:0 13px}#film{font-size:13px}.links{gap:10px}.links svg{display:none}nav{font-size:12px}}
+@media(max-height:565px) and (orientation:landscape){main{padding:10px 4vw}.mark svg{width:28px;height:28px}article{padding:10px 0}h1{font-size:46px;margin:5px 0}p{font-size:14px;margin:0 0 11px}#go,#film{min-height:39px;font-size:14px}#note{margin-top:6px;font-size:11px}nav{font-size:12px;margin-bottom:10px}nav button{gap:3px}.row{font-size:10px;padding-top:7px}}
+@media(max-height:710px) and (orientation:portrait){article{margin-top:27svh;padding-bottom:19px}nav{margin-bottom:13px}.row{font-size:10px}#note{margin-top:7px}}
+@media(max-width:480px){main>.row div a:last-child{position:absolute;right:6vw;top:13px}main>.row{position:relative}main>.row div a:last-child{right:0}main>.row div{font-size:clamp(9px,2.55vw,11px);gap:3px 6px}}
+@media(min-aspect-ratio:2/1){#scene{object-position:70% 33%}}
+</style></head>
+<body>
+<main>
+<img id="scene" src="media/eye.webp" alt="暮色里的天津之眼与永乐桥" fetchpriority="high">
+<div class="wash"></div>
+<header><div class="mark"><svg viewBox="0 0 54 54"><path d="M9 37a21 21 0 1 1 36 0M13 35a17 17 0 1 1 28 0M18 40l9-15 9 15M27 4v21L10 14m17 11 17-11M6 25h42M2 39q6 4 12 0t12 0 12 0 13 0M7 45q6 4 12 0t12 0 12 0"/></svg>开源探物</div>
+<div class="links"><a href="source.zip" download>下载源码</a><a href="https://github.com/abulivyet/tianjin-simulator" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></header>
+<article>
+<div class="eyebrow">TIANJIN &nbsp; / &nbsp; HAIHE &nbsp; 8.1</div>
+<h1>海河漫游</h1>
+<p>从天津之眼出发，穿过八座桥去天津站</p>
+<div class="actions">
+<a id="go" href="play.html#eye"><span>进入漫游</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<button id="film"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M13 10.5 21 16l-8 5.5Z" fill="currentColor"/></svg>看 45 秒实录</button>
+</div>
+<div id="note" role="status">选择起点进入 3D，也可以直接观看实录。</div>
+</article>
+<nav aria-label="选择漫游起点"><button aria-pressed="true"><span>01</span>天津之眼</button><button aria-pressed="false"><span>02</span>古文化街</button><button aria-pressed="false"><span>03</span>津塔</button><button aria-pressed="false"><span>04</span>天津站</button></nav>
+<div class="row"><a href="https://github.com/hhaidar/toronto-simulator">Based on Toronto by Houssam Haidar</a><div><a href="https://openfreemap.org/">OpenFreeMap</a><a href="https://openmaptiles.org/">© OpenMapTiles</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><a href="license.txt">许可</a></div></div>
+</main>
+<dialog id="cinema" aria-label="海河漫游实机录像"><div class="row">海河漫游 · 8.0 场景实录<button id="dismiss" aria-label="关闭">×</button></div>
+<video controls playsinline webkit-playsinline preload="none" poster="media/eye.webp"></video>
+<div class="row"><a href="https://github.com/hhaidar/toronto-simulator">Based on Toronto by Houssam Haidar</a><a href="media/haihe.mp4">打开视频 ↗</a></div></dialog>
+<script>
+const get=id=>document.getElementById(id), pic=get('scene'),enter=get('go'), note=get('note'), film=get('film'), cinema=get('cinema'),video=document.querySelector('video')
+const keys=['eye','street','tower','station'],buttons=[...document.querySelectorAll('nav button')]
+const returned=new URLSearchParams(location.search).has('fallback')
+const help=matchMedia('(pointer:coarse)').matches?'拖动环顾，左下摇杆移动，点地图切换地点。':'拖动环顾，WASD 移动，按 T 自动漫游，M 打开地图。'
+function choose(i){
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ pic.src='media/'+keys[i]+'.webp'
+ pic.alt=buttons[i].lastChild.textContent+' · 3D 场景预览'
+ pic.style.setProperty('--focus',i===0?'85%':'50%')
+ pic.style.objectPosition=i===0?'':'center'
+ enter.href='play.html#'+keys[i]
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+choose(Math.max(0,keys.indexOf(location.hash.slice(1))))
+film.onclick=()=>{
+ if(!cinema.showModal){location.href='media/haihe.mp4';return}
+ cinema.showModal()
+ if(!video.src)video.src='media/haihe.mp4'
+ video.play().catch(()=>{})
+}
+get('dismiss').onclick=()=>cinema.close()
+cinema.onclose=()=>video.pause()
+if(!navigator.gpu||returned){
+ note.textContent=returned?'3D 场景未能启动。可先看实录，或在开启硬件加速的桌面 Chrome 中重试。':'当前浏览器未提供 WebGPU。可切换下方四处街景，或在桌面 Chrome 中打开 3D。'
+ if(!navigator.gpu)enter.hidden=true
+ else enter.firstChild.textContent='重试 3D'
+ film.style.order='-1'
+ if(!navigator.gpu)film.classList.add('featured')
+}else note.textContent=help
+</script>
+</body></html>
